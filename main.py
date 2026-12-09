@@ -1,18 +1,14 @@
-#!/usr/bin/env python3
-"""Write the single-sentence Best Excuse Wins entry to /output/entry.txt."""
+"""Deterministically write the one-line entry to /output/entry.txt."""
 
-from pathlib import Path
+import os
 
-ENTRY = (
-    "I had it done by six, then spent three hours making "
-    "the apology email sound less like an apology."
-)
+ENTRY = "The report was done Tuesday; I spent two days deleting every sentence that sounded written on Tuesday."
 
 
-def main() -> None:
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(ENTRY, encoding="utf-8")
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
